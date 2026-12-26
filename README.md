@@ -4,8 +4,9 @@ Work on several project repositories at once: a tmux workspace, health checks,
 logs, and GitHub helpers. For Linux, WSL2 and macOS; Laravel Herd steps are for macOS only.
 
 It was a folder of [app-configs](https://github.com/utmostcreator/app-configs) until December 2026;
-the history came along. It works without app-configs. With it, app-configs loads the `ws` commands
-when this folder is next to its own, or in `WS_PROJECTS_DIR`, and writes the settings file.
+the history came along. It works without app-configs. app-configs installs a fixed version of it with Nix,
+loads the `ws` commands in your shell and writes the settings file. To use your own clone instead,
+set `WS_PROJECTS_DIR` to its folder.
 
 Everything is config-driven — there are no project names in any tracked
 script. The real values are in `~/.config/projects/config.yaml`, which is yours
@@ -25,7 +26,7 @@ and not in this repository.
 ## Setup (once per host)
 
 ```bash
-git clone https://github.com/utmostcreator/multi-repo-setup.git ../multi-repo-setup   # from the app-configs folder
+git clone https://github.com/utmostcreator/multi-repo-setup.git   # only without app-configs, or to change the scripts
 
 # In app-configs: the settings, which stay out of Git
 cp home/projects.yaml.example home/.chezmoidata/projects.yaml
