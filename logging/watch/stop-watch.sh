@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 usage() {
   cat <<'USAGE'
-Usage: bash ops/projects/logging/watch/stop-watch.sh [-h|--help]
+Usage: bash logging/watch/stop-watch.sh [-h|--help]
 Stops the workspace log watcher; takes no other arguments.
 USAGE
 }

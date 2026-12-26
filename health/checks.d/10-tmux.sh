@@ -3,7 +3,7 @@
 
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/health/lib.sh
+# shellcheck source=health/lib.sh
 source "$SCRIPT_DIR/../lib.sh"
 
 PROJ_CHECK_NAME="tmux-master-session"
@@ -17,5 +17,5 @@ if command -v tmux >/dev/null 2>&1 && proj_tmux_session_exists "$SESSION"; then
   proj_emit ok "$SECTION" "session '$SESSION' is running"
 else
   proj_emit fail "$SECTION" "session '$SESSION' is not running" \
-    "bash ops/projects/tmux/master.sh --detached"
+    "ws --detached"
 fi

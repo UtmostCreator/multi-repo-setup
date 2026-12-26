@@ -13,12 +13,12 @@
 # `dir` field to locate the repo.
 #
 # Usage:
-#   bash ops/projects/repo-checks.sh <project-id>
+#   bash repo-checks.sh <project-id>
 
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/lib.sh
+# shellcheck source=lib.sh
 source "$SCRIPT_DIR/lib.sh"
 
 if [[ $# -ne 1 ]]; then

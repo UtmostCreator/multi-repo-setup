@@ -4,7 +4,7 @@
 
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/health/lib.sh
+# shellcheck source=health/lib.sh
 source "$SCRIPT_DIR/../lib.sh"
 
 ids="$(proj_health_for_each_project process)" || exit 1
@@ -37,6 +37,6 @@ for id in "${id_list[@]}"; do
     proj_emit warn "$id" "name match for '$leading'; project identity unverified; configure service.unit or use an application health check"
   else
     proj_emit fail "$id" "process '$leading' not found" \
-      "open the services window: bash ops/projects/tmux/master.sh --detached"
+      "open the services window: ws --detached"
   fi
 done

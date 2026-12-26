@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Health runner.
 #
-# Discovers every *.sh file in ops/projects/health/checks.d/ (the
+# Discovers every *.sh file in health/checks.d/ (the
 # executable bit is not required), runs each once via `bash`, collects its
 # JSON output, and emits an aggregate JSON document:
 #
@@ -23,14 +23,14 @@
 # actually fail CI should emit status "fail" inside its checks.d script.
 #
 # Usage:
-#   bash ops/projects/health/run.sh
-#   bash ops/projects/health/run.sh --json
-#   bash ops/projects/health/run.sh --quiet
+#   bash health/run.sh
+#   bash health/run.sh --json
+#   bash health/run.sh --quiet
 
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/health/lib.sh
+# shellcheck source=health/lib.sh
 source "$SCRIPT_DIR/lib.sh"
 
 MODE="pretty"

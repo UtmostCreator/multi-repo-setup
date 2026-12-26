@@ -5,7 +5,7 @@
 
 set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/health/lib.sh
+# shellcheck source=health/lib.sh
 source "$SCRIPT_DIR/../lib.sh"
 
 TRIES="$(proj_yq '.health.retries.http_tries // 5')"
@@ -25,6 +25,6 @@ for id in "${id_list[@]}"; do
     proj_emit ok "$id" "responding ($url)"
   else
     proj_emit fail "$id" "no 2xx from $url" \
-      "bash ops/projects/repo-checks.sh ${id}; cd \$(yq -r '.projects.${id}.dir' ~/.config/projects/config.yaml) && \$(yq -r '.projects.${id}.service.start_cmd' ~/.config/projects/config.yaml)"
+      "bash $(printf %q "$(cd "$PROJECTS_HEALTH_LIB_DIR/.." && pwd)")/repo-checks.sh ${id}; cd \$(yq -r '.projects.${id}.dir' ~/.config/projects/config.yaml) && \$(yq -r '.projects.${id}.service.start_cmd' ~/.config/projects/config.yaml)"
   fi
 done

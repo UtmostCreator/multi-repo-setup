@@ -3,8 +3,8 @@
 # `ws-health` command, `--once` for one snapshot).
 #
 # Usage:
-#   bash ops/projects/health/dashboard.sh          live view, Ctrl+C to stop
-#   bash ops/projects/health/dashboard.sh --once   single snapshot
+#   bash health/dashboard.sh          live view, Ctrl+C to stop
+#   bash health/dashboard.sh --once   single snapshot
 #
 # Env: WS_HEALTH_MD_REFRESH (redraw seconds, default 20),
 #      WS_HEALTH_CHECK_EVERY (run checks every N redraws, default 1),

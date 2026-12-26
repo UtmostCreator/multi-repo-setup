@@ -118,7 +118,7 @@ ws_ensure_herd() {
 # Other hosts (WSL2, Linux) use the daemon that is already running; Colima
 # there would be a VM inside a VM, and vz is macOS-only. The hint names the
 # host-neutral start step first, then the NixOS/NixOS-WSL install path
-# (sys-setup, ADR-0003; Docker Desktop is not recommended).
+# (sys-setup of app-configs; Docker Desktop is not recommended).
 ws_ensure_docker() {
 	if [[ "$(uname -s)" != Darwin ]]; then
 		local problem
@@ -135,7 +135,7 @@ ws_ensure_docker() {
 			"sudo systemctl start docker. On NixOS or NixOS-WSL, install it with" \
 			"'sudo ENABLE_DOCKER=1 DOCKER_GROUP=1 sys-setup --apply' (or DOCKER_ROOTLESS=1" \
 			"for rootless), then open a new login session; see" \
-			"docs/platforms/wsl/windows-and-wsl.md." >&2
+			"docs/platforms/wsl/windows-and-wsl.md of app-configs." >&2
 		return 1
 	fi
 	local log_dir="$HOME/logs/colima"

@@ -12,13 +12,13 @@
 # exits non-zero if any project failed.
 #
 # Usage:
-#   bash ops/projects/github/sync-main.sh           # all projects
-#   bash ops/projects/github/sync-main.sh <id>      # one project
+#   bash github/sync-main.sh           # all projects
+#   bash github/sync-main.sh <id>      # one project
 
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/lib.sh
+# shellcheck source=lib.sh
 source "$SCRIPT_DIR/../lib.sh"
 
 require_cmd git yq

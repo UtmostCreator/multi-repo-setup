@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Shared helpers for ops/projects/*. Sourced by every script in
+# Shared helpers for *. Sourced by every script in
 # this directory. Never run directly.
 #
 # What it does:
-#   1. Locate ~/.config/projects/config.yaml (chezmoi-rendered).
+#   1. Locate ~/.config/projects/config.yaml (README.md, "Setup").
 #   2. Provide `proj_yq` to read values from it via yq.
 #   3. Provide `proj_ids` to enumerate project ids.
 #   4. Provide `proj_field <id> <dotted.path>` to read a per-project key.
@@ -57,7 +57,7 @@ proj_have_cmd() {
 
 proj_check_config() {
   if [[ ! -f "$PROJECTS_CONFIG" ]]; then
-    proj_fail "missing $PROJECTS_CONFIG — run 'chezmoi apply' (or 'mise run sync:apply')"
+    proj_fail "missing $PROJECTS_CONFIG — make it as README.md says, or run: chezmoi apply"
   fi
   require_cmd yq
 }

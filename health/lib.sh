@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Shared helpers for ops/projects/health/checks.d/*.sh.
+# Shared helpers for health/checks.d/*.sh.
 # Sourced by run.sh per check; never run directly.
 #
 # Each check file is responsible for emitting one JSON line via
-# proj_emit (defined in ops/projects/lib.sh). It MUST set
+# proj_emit (defined in ../lib.sh). It MUST set
 # PROJ_CHECK_NAME at the top.
 
 set -uo pipefail
 
 PROJECTS_HEALTH_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/lib.sh
+# shellcheck source=lib.sh
 source "$PROJECTS_HEALTH_LIB_DIR/../lib.sh"
 
 # Retry until curl -f succeeds. Redirects can count as success.

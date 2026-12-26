@@ -3,7 +3,7 @@
 # Pipes through `glow` if available, otherwise prints raw markdown.
 #
 # Usage:
-#   bash ops/projects/health/run.sh --json | bash ops/projects/health/render.sh
+#   bash health/run.sh --json | bash health/render.sh
 
 set -uo pipefail
 

@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=/dev/null
 source "$SCRIPT_DIR/../config.sh"
 
-# shellcheck source=ops/projects/lib.sh
+# shellcheck source=lib.sh
 source "$WS_PROJECTS_ROOT_DIR/lib.sh"
 ws_no_args ws-stop-stack "$@"
 

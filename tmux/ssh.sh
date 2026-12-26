@@ -5,15 +5,15 @@
 # Each host must already be defined in ~/.ssh/config — this script
 # only calls `ssh <alias>`. No credentials, no hostnames, no IPs
 # are stored in the repo. Real ssh aliases live in
-# home/.chezmoidata/projects.yaml (gitignored).
+# ~/.config/projects/config.yaml.
 #
 # Usage:
-#   bash ops/projects/tmux/ssh.sh [--detached] [--force]
+#   bash tmux/ssh.sh [--detached] [--force]
 
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=ops/projects/lib.sh
+# shellcheck source=lib.sh
 source "$SCRIPT_DIR/../lib.sh"
 
 DETACHED=0
