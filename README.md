@@ -216,3 +216,7 @@ Project names are generic placeholders (`backend`, `web-frontend`, `integration`
 file. They need bubblewrap, Bats, tmux, `yq`, `jq` and Python, and refuse to run
 without the box that keeps them away from your computer. Not tried on macOS: bubblewrap is
 for Linux only.
+
+## Licence
+
+Apache License 2.0, see [LICENSE](LICENSE).
