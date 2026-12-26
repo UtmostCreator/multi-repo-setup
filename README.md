@@ -3,11 +3,9 @@
 Work on several project repositories at once: a tmux workspace, health checks,
 logs, and GitHub helpers. For Linux, WSL2 and macOS; Laravel Herd steps are for macOS only.
 
-It was a folder of [app-configs](https://github.com/utmostcreator/app-configs)
-(`ops/projects`) until December 2026; the history came along. app-configs still has the
-`ws` commands for your shell, the `mise run projects:*` tasks and the template for the
-settings. It looks for this repository in the folder next to its own, or in
-`WS_PROJECTS_DIR`.
+It was a folder of [app-configs](https://github.com/utmostcreator/app-configs) until December 2026;
+the history came along. It works without app-configs. With it, app-configs loads the `ws` commands
+when this folder is next to its own, or in `WS_PROJECTS_DIR`, and writes the settings file.
 
 Everything is config-driven — there are no project names in any tracked
 script. The real values are in `~/.config/projects/config.yaml`, which is yours
@@ -35,8 +33,11 @@ $EDITOR home/.chezmoidata/projects.yaml
 mise run apply       # writes ~/.config/projects/config.yaml
 ```
 
+Run the `mise run projects:*` commands in this folder; the first time, mise asks you to run
+`mise trust`. `bash health/run.sh` and the other scripts work without mise.
+
 Without app-configs, write `~/.config/projects/config.yaml` yourself with the schema below,
-and run the scripts directly. Every script reads that file with `yq`.
+and load the `ws` commands from your shell settings: `source PATH/shell/ws.fish` or `source PATH/shell/ws.zsh`. Every script reads that file with `yq`.
 
 ## Schema
 
@@ -188,7 +189,7 @@ in the same bounded change or open a repository issue.
 
 ## Workspace launcher (`ws`)
 
-app-configs adds the commands below to fish and zsh. The scripts read `workspace/config.sh` (`WS_*`, overridable).
+`shell/ws.fish` and `shell/ws.zsh` hold the commands below. The scripts read `workspace/config.sh` (`WS_*`, overridable).
 Project names are generic placeholders (`backend`, `web-frontend`, `integration`,
 `ui-components`, `payments`); edit `workspace/config.sh` to match your checkouts.
 

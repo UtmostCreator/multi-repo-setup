@@ -1,0 +1,21 @@
+# Run these in this folder. The scripts also work without mise: bash health/run.sh
+
+[tasks."projects:ssh"]
+description = "Open one tmux pane per SSH host listed in projects.yaml"
+run = 'bash tmux/ssh.sh'
+
+[tasks."projects:repo"]
+description = "Run repo-checks for one project (usage: mise run projects:repo -- <project-id>)"
+run = 'bash repo-checks.sh'
+
+[tasks."projects:health"]
+description = "Run every health check and pretty-print"
+run = 'bash health/run.sh'
+
+[tasks."projects:sync-main"]
+description = "Fetch + fast-forward 'main' on every project (or one: -- <project-id>)"
+run = 'bash github/sync-main.sh'
+
+[tasks."projects:pr-watch"]
+description = "Poll GitHub for PR transitions on tracked repos (--once for single poll)"
+run = 'bash github/pr-watch.sh'
